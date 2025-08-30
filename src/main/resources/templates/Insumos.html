@@ -1,0 +1,71 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+    <body layout:fragment="body" style="background-color: azure;">
+
+        <br><br>
+
+        <div class="container d-flex justify-content-center">
+            <div class="card shadow-sm p-4" style="max-width: 600px; width: 100%;">
+
+                <h4 class="text-center mb-4">Carga Masiva de Insumos</h4>
+
+                <!-- Formulario de carga -->
+                <form th:action="@{/insumos/upload}" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <input type="file" name="archivo" class="form-control" accept=".xlsx" required>
+                    </div>
+                    <div class="text-center mb-2">
+                        <button type="submit" class="btn btn-success"> Subir Archivo  
+                            <img src="https://cdn-icons-png.flaticon.com/512/732/732220.png" width="25" class="me-1">
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Modal de errores -->
+        <div class="modal fade" id="erroresModal" tabindex="-1" aria-labelledby="erroresModalLabel" aria-hidden="true"
+             th:if="${hayErrores}">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="erroresModalLabel">Lista de Errores</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-bordered table-hover table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fila</th>
+                                    <th>Texto</th>
+                                    <th>Mensaje</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="error : ${listaErrores}">
+                                    <td th:text="${error.fila}">1</td>
+                                    <td th:text="${error.texto}">valor</td>
+                                    <td th:text="${error.descripcion}">mensaje</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script th:if="${hayErrores}">
+            $(document).ready(function () {
+                $('#erroresModal').modal('show');
+            });
+        </script>
+
+    </body>
+</html>
